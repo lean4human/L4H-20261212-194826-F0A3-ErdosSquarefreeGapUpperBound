@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s_1<s_2<\\cdots$ enumerate the positive squarefree integers. A positive integer is squarefree if it is divisible by no square of a prime.",
+      "id": "squarefree-enumeration",
+      "lean_fragment": "let s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $\\varepsilon>0$ there exists an index $N$ such that, for every $n\\ge N$,",
+      "id": "positive-tolerance-and-eventual-range",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_{n+1}-s_n <",
+      "id": "consecutive-gap-and-strict-inequality",
+      "lean_fragment": "(s (n + 1) : ℝ) - (s n : ℝ) <",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1+\\varepsilon)\\frac{\\pi^2}{6}",
+      "id": "leading-coefficient-and-tolerance-factor",
+      "lean_fragment": "(1 + ε) * (Real.pi ^ 2 / 6) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\log s_n}{\\log\\log s_n}",
+      "id": "logarithmic-scale",
+      "lean_fragment": "(Real.log (s n : ℝ) / Real.log (Real.log (s n : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-369b51b917f3f3217c2298fdf8bb57c31b63c608",
+  "reading": {
+    "en": {
+      "contribution": "A proof would bound every sufficiently late gap with the proposed coefficient and any positive relative tolerance. A disproof would show violations arbitrarily far out for one fixed positive tolerance. Establishing optimality would also require a matching lower bound along arbitrarily late gaps.",
+      "credit": "Paul Erdős proposed the upper bound in his 1951 paper. He wrote that Bateman, Chowla, and Mirsky already knew the accompanying lower-bound result. Erdős's published accounts disagree about the lower bound. Michael Filaseta and Ognian Trifonov gave a positive-power upper bound, and Mayank Pandey improved the exponent.",
+      "motivation": "Consecutive squarefree integers can be separated by long runs of integers divisible by prime squares. Erdős asked whether every sufficiently late gap obeys a specific upper bound at the scale of the logarithm divided by the iterated logarithm.",
+      "statement": "Is it true that for every $\\varepsilon>0$ there exists an index $N$ such that, for every $n\\ge N$,\n\n$$s_{n+1}-s_n < (1+\\varepsilon)\\frac{\\pi^2}{6}\\frac{\\log s_n}{\\log\\log s_n}.$$",
+      "title": "Erdős’s logarithmic upper bound question for gaps between consecutive squarefree integers"
+    },
+    "zh": {
+      "contribution": "肯定答案将证明，对任意正的相对容差，把提议的系数按该容差放宽后就能控制所有充分靠后的间隔。否定答案将给出一个固定的正容差，使违反上界的间隔出现在任意靠后的地方。若上界成立，还需在任意靠后的间隔中证明匹配的下界，才能确认该系数最优。",
+      "credit": "保罗·埃尔德什在一九五一年的论文中提出这个上界。他写道，贝特曼、乔拉和米尔斯基已经知道配套的下界结果。他各次发表的下界说法有分歧。迈克尔·菲拉塞塔和奥格尼安·特里福诺夫给出了正幂上界，马扬克·潘迪改进了指数。",
+      "motivation": "连续两项无平方因子数之间可能隔着很长一段整数，每个整数都能被某个素数的平方整除。埃尔德什问，在对数除以二重对数的尺度上，一个指定的上界能否控制所有充分靠后的间隔。",
+      "statement": "是否对每个 $\\varepsilon>0$ 都存在一个索引 $N$，使得对所有 $n\\ge N$ 都有\n\n$$s_{n+1}-s_n < (1+\\varepsilon)\\frac{\\pi^2}{6}\\frac{\\log s_n}{\\log\\log s_n}.$$",
+      "title": "埃尔德什关于相邻无平方因子数间隔的对数上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194826-F0A3-ErdosSquarefreeGapUpperBound",
+  "review_scope": {
+    "boundary_cases": "The sequence starts with 1, 2, and 3. At each Lean index at least two, the lower endpoint is at least 3, which gives a positive iterated logarithm. A threshold can always be increased past the initial indices where the analytic formula is undefined or has a nonpositive denominator.",
+    "correspondence": {
+      "conclusion": "The real difference of the next and current squarefree numbers is strictly smaller than the stated product. The same lower endpoint occurs in both logarithms.",
+      "correspondence": "Shifting by one identifies the Lean and source sequences. Replacing the source index condition i > i₀ by a weak inequality at a successor threshold preserves eventuality. At large indices the logarithmic scale is positive, so the fixed positive tolerances give the same asymptotic upper claim as the non-strict bound with a vanishing tolerance in the fixed Formal Conjectures declaration.",
+      "definitions": "The source orders all positive squarefree integers increasingly. The target uses the zero-based natural-number enumeration of the same predicate and the real natural logarithm.",
+      "hypotheses": "The tolerance is a positive real number. For each such tolerance the statement requires a natural-number threshold, and each tested natural-number index is at or beyond that threshold.",
+      "reviewer": "site-review-5lqE_Aa199PNjv9ciGLPXe0frhs9Li6YRClUHZ1NDUk",
+      "scope": "The target is the complete eventual upper-bound question E208(ii). A proof controls all sufficiently late gaps for each positive tolerance. Its negation gives some fixed positive tolerance and a violating index beyond every threshold.",
+      "source_statement": "On printed page 107 of Some problems and results in elementary number theory (1951), Erdős writes that the inequality in equation (21) seems possible for i > i₀. The displayed strict upper bound is (1 + ε) times π²/6 times log(sᵢ)/log(log(sᵢ))."
+    },
+    "dependencies": "The target imports Mathlib for squarefreeness, natural enumeration, and real arithmetic. The fixed Formal Conjectures declaration provides an independent comparison of the statement. The later cited papers supply historical claims or upper bounds at other scales.",
+    "domains": "The sequence values and the indices are natural numbers. The logarithms, subtraction, coefficient, tolerance, quotient, and strict comparison are evaluated over the real numbers.",
+    "nonvacuity": "There are infinitely many primes, each of which is squarefree. The enumeration is therefore strictly increasing and unbounded, and above every finite threshold there are infinitely many indices with a positive logarithmic scale.",
+    "preparer": "site-publication-369b51b917f3f3217c2298fdf8bb57c31b63c608",
+    "reviewer": "site-review-5lqE_Aa199PNjv9ciGLPXe0frhs9Li6YRClUHZ1NDUk",
+    "source_sha256": "ee33691e1d28427ca2d143abff946ea3a6748f63022af4f736c0d7cdd2eaf3fc",
+    "target_digest": "44d87c1bf6f01e33aa6b2bf09564fa3aea0bde37749c121a8aa600e1d8522d6b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Page 107, equation (21), and the sentence introducing it. Second question of Erdős Problems 208.",
+    "path": "README.md",
+    "prior_credit": "Erdős proposed the specified logarithmic upper bound in 1951. His published accounts give differing lower-bound constants. A matching lower bound is needed to establish sharpness. Filaseta and Trifonov gave an unconditional positive-power bound, and Mayank Pandey improved the exponent.",
+    "revision": "369b51b917f3f3217c2298fdf8bb57c31b63c608",
+    "sha256": "ee33691e1d28427ca2d143abff946ea3a6748f63022af4f736c0d7cdd2eaf3fc"
+  },
+  "source_digest": "ee33691e1d28427ca2d143abff946ea3a6748f63022af4f736c0d7cdd2eaf3fc",
+  "sources": {
+    "README.md": {
+      "sha256": "ee33691e1d28427ca2d143abff946ea3a6748f63022af4f736c0d7cdd2eaf3fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)\n∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  (s (n + 1) : ℝ) - (s n : ℝ) <\n    (1 + ε) * (Real.pi ^ 2 / 6) *\n      (Real.log (s n : ℝ) / Real.log (Real.log (s n : ℝ)))\n\n)\n",
+    "state": "preparing",
+    "target_digest": "44d87c1bf6f01e33aa6b2bf09564fa3aea0bde37749c121a8aa600e1d8522d6b"
+  },
+  "target_id": "proposition"
+}
