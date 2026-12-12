@@ -31,8 +31,8 @@
         "locator": "Page 107, equation (21), and the sentence introducing it. Second question of Erdős Problems 208.",
         "path": "README.md",
         "prior_credit": "Erdős proposed the specified logarithmic upper bound in 1951. His published accounts give differing lower-bound constants. A matching lower bound is needed to establish sharpness. Filaseta and Trifonov gave an unconditional positive-power bound, and Mayank Pandey improved the exponent.",
-        "revision": "41fddd68a147b336d5d4028c261465db8ae586a7",
-        "sha256": "6249f1b2b2ea4205c788446cf991b9360f9c45e352f7e57350f44ca8c912ce54"
+        "revision": "369b51b917f3f3217c2298fdf8bb57c31b63c608",
+        "sha256": "ee33691e1d28427ca2d143abff946ea3a6748f63022af4f736c0d7cdd2eaf3fc"
       },
       "state": "preparing",
       "target_digest": "44d87c1bf6f01e33aa6b2bf09564fa3aea0bde37749c121a8aa600e1d8522d6b"
