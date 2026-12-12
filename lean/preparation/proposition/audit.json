@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean indices zero, one, and two return 1, 2, and 3, respectively.",
+      "clause": "squarefree-enumeration",
+      "conclusion": "The Lean value at index n equals the source's squarefree number at index n + 1.",
+      "definitions": "On natural numbers, Squarefree means that no prime square divides the number. Nat.nth enumerates the values satisfying the predicate in increasing order from index zero.",
+      "dependencies": "The target uses Mathlib's Nat.nth and Squarefree. The fixed upstream definition erdos208.s uses the same natural-number enumeration.",
+      "hypotheses": "The predicate is evaluated on natural numbers. Zero fails it because four divides zero, and one satisfies it.",
+      "nonvacuity": "Every prime is squarefree, so there are arbitrarily large sequence values and the enumeration always has a next term.",
+      "quantifiers": "The sequence contains every positive squarefree integer exactly once in increasing order, and the inequality is about indices of that single sequence.",
+      "scope_and_credit": "Erdős specifies the increasing squarefree sequence on page 107 before equations (20) and (21).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One can take a successor threshold to replace a strict inequality on indices by a weak one. The one-position change between the source and Lean indices is absorbed by shifting the threshold.",
+      "clause": "positive-tolerance-and-eventual-range",
+      "conclusion": "The proposition controls an entire tail for each tolerance. Its negation yields a positive ε for which every threshold admits an index violating the strict inequality.",
+      "definitions": "The quantified ε is a relative tolerance. The index threshold N may depend on ε.",
+      "dependencies": "The 1951 text supplies the eventual scope. On the tail where the scale is positive, the fixed upstream bound with a vanishing tolerance yields the strict bound for each fixed positive tolerance. Conversely, let rₙ be the gap divided by the product of π²/6 and the logarithmic scale on this tail. The positive part of rₙ − 1 tends to zero under the fixed-tolerance bounds and supplies a vanishing tolerance for the upstream inequality.",
+      "hypotheses": "The target assumes 0 < ε and applies its strict upper bound whenever N ≤ n.",
+      "nonvacuity": "Every finite natural threshold has infinitely many later natural indices, and positive real tolerances exist.",
+      "quantifiers": "For every positive real ε there exists a natural number N such that each natural number n at least N satisfies the displayed inequality.",
+      "scope_and_credit": "This quantifier order expresses the eventual upper bound in Erdős's equation (21).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a fixed positive tolerance, equality to the proposed right-hand side is a violation of the strict inequality. Changing strictness in the asymptotic version preserves the proposition because a smaller positive tolerance can be used on an eventual tail.",
+      "clause": "consecutive-gap-and-strict-inequality",
+      "conclusion": "The displayed difference is compared by a strict less-than sign, as in equation (21).",
+      "definitions": "The gap is the squarefree value at index n + 1 minus the value at index n, with both values coerced to the real numbers.",
+      "dependencies": "The equivalence of strict and non-strict eventual formulations with arbitrary positive tolerances uses positivity of the scale for sufficiently large n.",
+      "hypotheses": "The increasing enumeration ensures that the next squarefree number is strictly larger than the current one.",
+      "nonvacuity": "Consecutive enumeration terms are distinct, so the gaps are positive integers viewed as real numbers.",
+      "quantifiers": "The comparison is required for every tested index, and uses the very next term of the sequence at each such index.",
+      "scope_and_credit": "The Lean expression uses the order of subtraction and the strict comparison printed in Erdős's 1951 equation (21).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement takes arbitrarily small positive tolerances. It permits equality of the normalized limsup to π²/6.",
+      "clause": "leading-coefficient-and-tolerance-factor",
+      "conclusion": "The product gives the leading coefficient and tolerance in equation (21), and the resulting normalized upper bound has limsup at most π²/6.",
+      "definitions": "Real.pi ^ 2 / 6 is the real square of π divided by six, and the factor 1 + ε gives a relative tolerance.",
+      "dependencies": "The visual scan of equation (21) fixes the exponent two and the denominator six. The separate historical lower claims are unnecessary for interpreting that upper coefficient.",
+      "hypotheses": "For ε > 0 both the proposed coefficient and the tolerance factor are positive.",
+      "nonvacuity": "Since the logarithmic scale is eventually positive, changing the leading coefficient would change the numerical bound on that tail.",
+      "quantifiers": "The coefficient π²/6 is fixed across all indices and tolerances. Every positive ε multiplies the coefficient through the factor 1 + ε.",
+      "scope_and_credit": "Erdős proposed the coefficient π²/6 in 1951. The version discrepancies concern the evidence for sharpness, which would require matching upper and lower bounds for the normalized limsup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first Lean index the lower endpoint is 1, where Lean's total real logarithm and division have values even though the analytic quotient is undefined. Increasing the threshold to at least two removes this case from every tail under consideration.",
+      "clause": "logarithmic-scale",
+      "conclusion": "The target multiplies the leading factor by log(sₙ)/log(log(sₙ)), as in equation (21).",
+      "definitions": "Real.log gives the natural logarithm. The denominator is the natural logarithm of the numerator, with the same lower gap endpoint as the input.",
+      "dependencies": "This clause uses the Mathlib natural logarithm and real division. The comparison with statements using logarithms of the index follows from squarefree density.",
+      "hypotheses": "For every Lean index at least two, the lower endpoint is at least 3, so the inner logarithm is greater than one and the outer logarithm is positive.",
+      "nonvacuity": "The lower endpoint tends to infinity, so the logarithmic quotient has positive finite values at all sufficiently late indices.",
+      "quantifiers": "The logarithmic scale is evaluated separately at the current squarefree number for every index in the tail.",
+      "scope_and_credit": "Erdős's 1951 upper bound uses the squarefree value inside both logarithms. Filaseta and Trifonov and later Pandey treat upper bounds at positive power scales.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa52d65e131e41c0756e6c6d2efceaabefb38588b7653274522b10baaeee676f",
+  "repository": "lean4human/L4H-20261212-194826-F0A3-ErdosSquarefreeGapUpperBound",
+  "reviewer_operation": "site-review-5lqE_Aa199PNjv9ciGLPXe0frhs9Li6YRClUHZ1NDUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scan of printed page 107, PDF page five, gives the increasing squarefree sequence and introduces equation (21) with the words “in fact it seems possible that for i > i₀”. The equation explicitly prints a strict upper inequality with the factor (1 + ε), the coefficient π²/6, and the scale log(sᵢ)/log(log(sᵢ)). The frozen English and Chinese text makes the arbitrary positive tolerance and its dependent threshold explicit, and the Lean proposition expresses exactly that eventual inequality. For the normalized gap Rₙ = (sₙ₊₁ − sₙ) log(log(sₙ))/log(sₙ), the proposition is equivalent to limsup Rₙ ≤ π²/6. A verified infinitely-often lower estimate with coefficient π²/6 and relative error tending to zero would give limsup Rₙ ≥ π²/6 and would make an affirmative answer sharp. A larger verified lower coefficient or a verified strict lower bound on the limsup above π²/6 would refute the target. Equation (20) of the 1951 scan literally prints π³/6 in the infinitely-often lower bound, and the discussion immediately below names π²/6. The E208 catalogue gives π²/6 when it paraphrases the lower estimate and calls the proposed upper coefficient best possible. Erdős's 1961 equation (I.28.1) on page 236 and 1965 equation (23) on page 206 give π²/6 with relative error tending to zero and discuss a fixed-factor improvement as unsettled. His 1979 item 6 on page 69 prints the strict limsup inequality greater than π²/6 with the index n in the logarithms. His 1981 equation (3.3) on page 177 gives the smaller coefficient π²/12 with relative error tending to zero for infinitely many k and allows the possibility that it is optimal. Squarefree density gives sₙ ∼ (π²/6)n, so replacing the index by the sequence value in these normalizations multiplies the normalized gap by a factor tending to one. The cited wording therefore leaves a genuine discrepancy for the lower bound. The Chinese remainder construction verifies the π²/12 lower bound. For a fixed prime cutoff y, divisibility by the small prime squares leaves (δᵧ + o(1))L of the first L offsets uncovered, where δᵧ is the product of 1 − 1/p² over primes p ≤ y. Assign a different prime square to each uncovered offset, using the first available primes beyond y. The Chinese remainder theorem produces x in [P, 2P), where P is the product of the moduli and none of x + 1 through x + L is squarefree. The prime number theorem gives log P = (2δᵧ + o(1))L log L. The consecutive squarefree numbers straddling the block have gap at least L and lower endpoint at most x. The function log(t)/log(log(t)) is increasing for sufficiently large t, so these gaps give limsup Rₙ ≥ 1/(2δᵧ). Taking y to infinity gives limsup Rₙ ≥ π²/12 because δᵧ tends to 6/π². This verifies a lower bound at the requested scale and leaves sharpness at π²/6 unverified. The lower-bound statements, the first part's subpower claim, and the other positive-power bounds are background to the exact upper-bound question in equation (21).",
+  "source_digest": "ee33691e1d28427ca2d143abff946ea3a6748f63022af4f736c0d7cdd2eaf3fc",
+  "target_id": "proposition"
+}
